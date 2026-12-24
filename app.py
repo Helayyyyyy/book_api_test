@@ -124,6 +124,19 @@ def borrow_book(book_id):
             return jsonify(b), 200
     return jsonify({"error": "书不存在"}), 404
 
+# ---------- ⑦ 还书（要 token） ----------
+@app.route("/books/<int:book_id>/return", methods=["POST"])
+def return_book(book_id):
+    """还书：库存加 1"""
+    if not check_token():
+        return jsonify({"error": "未登录或 token 无效"}), 401
+    for b in books:
+        if b["id"] == book_id:
+            b["stock"] += 1
+            return jsonify(b), 200
+    return jsonify({"error": "书不存在"}), 404
+
+
 
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=5000, debug=True)

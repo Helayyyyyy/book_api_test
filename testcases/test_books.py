@@ -75,6 +75,20 @@ def test_borrow_book(token):
     print(f"\n借之前库存{before},借之后库存{borrow_resp.json()['stock']}")
 
 
+def test_return_book(token):
+    #测试：还书，库存加 1
+    headers ={"Authorization":"Bearer "+token}
+
+    #先查2号书之前的库存
+    before =get("/books/2").json()["stock"]
+
+    #还一次
+    return_resp=post("/books/2/return",headers=headers)
+    assert return_resp.status_code ==200
+    assert return_resp.json()["stock"] ==before+1
+
+    print(f"\n还之前库存{before},还之后库存:{return_resp.json()['stock']}")
+
 def test_book_full_flow(token):
     #测试：新增-查-改-借-删，一条完整的业务流程
     headers ={"Authorization":"Bearer "+token}
@@ -101,14 +115,19 @@ def test_book_full_flow(token):
     assert borrow_resp1.status_code ==200
     assert borrow_resp1.json()["stock"] ==before -1
 
-    #5.用id删书
+    #5.用id还书
+    return_resp1=post(f"/books/{book_id}/return",headers=headers)
+    assert return_resp1.status_code ==200
+    assert return_resp1.json()["stock"] == before
+
+    #6.用id删书
     delete_resp1 =delete(f"/books/{book_id}",headers=headers)
     assert delete_resp1.status_code ==200
 
     #6.再查，应该404，删掉了
     assert get(f"/books/{book_id}").status_code ==404
 
-    print(f"\n完整流程跑通，新增id={book_id}-查-改-借-删")
+    print(f"\n完整流程跑通，新增id={book_id}-查-改-借-还-删")
 
 
      
