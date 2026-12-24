@@ -1,0 +1,26 @@
+name: 接口自动化测试
+
+on:
+  push:
+    branches: [ master, main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: 安装依赖
+        run: pip install -r requirements.txt
+
+      - name: 启动服务并运行测试
+        run: |
+          python app.py &
+          sleep 5
+          python -m pytest -v
