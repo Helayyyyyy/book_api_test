@@ -1,0 +1,15 @@
+- title: 红楼梦
+  author: 曹雪芹
+  stock: 10
+
+- title: 西游记
+  author: 吴承恩
+  stock: 6
+
+- title: 水浒传
+  author: 施耐庵
+  stock: 8
+
+- title: 三国演义
+  author: 罗贯中
+  stock: 12

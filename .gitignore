@@ -1,0 +1,17 @@
+# Python 缓存
+__pycache__/
+*.pyc
+
+# pytest 缓存
+.pytest_cache/
+
+# 日志和测试报告（会频繁变，不提交）
+reports/
+
+# 虚拟环境
+venv/
+.venv/
+
+# 编辑器配置
+.vscode/
+.idea/

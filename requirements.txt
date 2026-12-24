@@ -1,0 +1,7 @@
+flask
+requests
+pytest
+pytest-html
+pyyaml
+openpyxl
+allure-pytest
